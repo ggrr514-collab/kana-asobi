@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>かなあそび</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="ひらがなとカタカナを覚える幼児向けの学習アプリ。五十音表の字をさわると声で読み上げ、その字が入ったポケモンのわざやポケモンの名前が、さわるたびに違うものに変わって出る。音を聞いて字を選ぶクイズと、指でなぞって書く練習があり、できると赤いはなまるがつく。字を見て声に出して読むと◯×が出る練習もある。あいうえお表、かな練習、文字あそび。">
+<meta name="claude:search" content="ひらがなとカタカナを覚える幼児向けの学習アプリ。五十音表の字をさわると声で読み上げ、その字が入ったポケモンのわざやポケモンの名前が、さわるたびに違うものに変わって出る。音を聞いて字を選ぶクイズがあり、できると赤いはなまるがつく。字を見て声に出して読むと◯×が出る練習もある。あいうえお表、かな練習、文字あそび。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
@@ -132,20 +132,6 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
   stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1s ease-out both;opacity:.92}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
-/* ── かく ── */
-.kbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
-.kinfo{display:flex;align-items:center;gap:10px;min-width:0}
-.kinfo .e{font-size:34px}
-.kinfo .word{font-size:24px}
-.arrow{width:54px;height:54px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;flex:none}
-.arrow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.arrow svg{width:26px;height:26px}
-.arrow.go{background:var(--sun);box-shadow:0 4px 0 #D9A51E}
-#padbox{flex:1;min-height:0;display:grid;place-items:center}
-.padwrap{position:relative;line-height:0}
-#pad{background:var(--card);border-radius:24px;border-bottom:8px solid var(--rc,var(--line));touch-action:none;display:block}
-.kacts{display:flex;justify-content:center;gap:10px;flex:none}
-
 @media (min-width:860px) and (min-height:520px){
   h1{font-size:28px}
   #v-kiku{flex-direction:row;gap:20px}
@@ -180,13 +166,12 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
           <div class="word" id="word"></div>
           <div class="acts">
             <button class="pill" id="again"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>きく</button>
-            <button class="pill light" id="tokaku"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1z"/></svg>かく</button>
           </div>
         </div>
       </div>
       <div class="scroll">
         <div class="grid" id="grid"></div>
-        <p class="note"><b>おうちの方へ</b>　字をさわると声が出ます。いっしょに出ることばは、ポケモンレジェンズZ-Aに出てくるわざとポケモンの名前で、さわるたびに違う名前が出ます。絵はタイプです（合う名前がない字は字だけです）（音が出ないときは端末の消音を解除してください）。「どれかな」で3回正解した字に★がつきます。「よむ」は赤いマイクを押してから字を声に出すと◯×が出ます（聞き取りが使えない画面では「こたえ」を聞いて自分で◯をつけます。一文字の聞き取りは外れることがあるので、合っていたら「◯ よめた」を押してください）。★の記録はこの端末のブラウザにだけ残ります。なぞり書きは形だけを見ていて、書き順は判定しません。声：VOICEVOX:ずんだもん</p>
+        <p class="note"><b>おうちの方へ</b>　字をさわると声が出ます。いっしょに出ることばは、ポケモンレジェンズZ-Aに出てくるわざとポケモンの名前で、さわるたびに違う名前が出ます。絵はタイプです（合う名前がない字は字だけです）（音が出ないときは端末の消音を解除してください）。「どれかな」で3回正解した字に★がつきます。「よむ」は赤いマイクを押してから字を声に出すと◯×が出ます（聞き取りが使えない画面では「こたえ」を聞いて自分で◯をつけます。一文字の聞き取りは外れることがあるので、合っていたら「◯ よめた」を押してください）。★の記録はこの端末のブラウザにだけ残ります。声：VOICEVOX:ずんだもん</p>
       </div>
     </section>
 
@@ -224,30 +209,12 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
       </div>
     </section>
 
-    <section class="view" id="v-kaku" hidden>
-      <div class="kbar">
-        <button class="arrow" id="prev" aria-label="まえの じ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="kinfo"><span class="e" id="kemoji"></span><span class="word" id="kword"></span></div>
-        <button class="arrow" id="next" aria-label="つぎの じ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <div id="padbox">
-        <div class="padwrap">
-          <canvas id="pad" width="300" height="300" aria-label="なぞって かく ところ"></canvas>
-          <svg class="hanamaru" id="padmaru" viewBox="0 0 100 100" hidden><path pathLength="1"/></svg>
-        </div>
-      </div>
-      <div class="kacts">
-        <button class="pill" id="ksay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>きく</button>
-        <button class="pill light" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>けす</button>
-      </div>
-    </section>
   </main>
 
   <nav aria-label="あそびかた">
     <button data-view="kiku" aria-current="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>きく</button>
     <button data-view="quiz" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1 .6-1.7 1.3-1.7 2.5"/><circle cx="12" cy="18.6" r=".6" fill="currentColor"/></svg>どれかな</button>
     <button data-view="yomu" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>よむ</button>
-    <button data-view="kaku" aria-current="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 20l1-5L16 4l4 4L9 19l-5 1z"/></svg>かく</button>
   </nav>
 </div>
 
@@ -372,7 +339,6 @@ function select(c,speak){
 $('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)select(t.dataset.c,true)});
 $('again').onclick=()=>say(clips(S.sel));
 $('big').onclick=()=>say(clips(S.sel));
-$('tokaku').onclick=()=>go('kaku');
 
 // ───────── どれかな ─────────
 const TOTAL=5;
@@ -513,86 +479,15 @@ $('yans').onclick=()=>{if(Y.target){say(clips(Y.target));if(!Y.done)$('yok').hid
 $('yok').onclick=yOK;
 $('ynext').onclick=()=>{nextY();say(['p_yomeru'])};
 
-// ───────── かく ─────────
-const cv=$('pad'),cx=cv.getContext('2d');
-const KFONT=getComputedStyle(document.documentElement).getPropertyValue('--f-kana');
-let strokes=[],cur=null,passed=false;
-function glyph(c,px,ch,color,fat){
-  c.font=`600 ${px*0.78}px ${KFONT}`;c.textAlign='center';c.textBaseline='alphabetic';
-  const m=c.measureText(ch);
-  const x=px/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2;
-  const y=px/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
-  c.fillStyle=color;c.fillText(ch,x,y);
-  if(fat){c.strokeStyle=color;c.lineWidth=fat;c.lineJoin='round';c.strokeText(ch,x,y)}
-}
-function ink(c,px,color){
-  c.strokeStyle=color;c.fillStyle=color;c.lineWidth=px*0.075;c.lineCap='round';c.lineJoin='round';
-  for(const s of strokes){
-    c.beginPath();c.moveTo(s[0][0]*px,s[0][1]*px);
-    for(const p of s)c.lineTo(p[0]*px,p[1]*px);
-    if(s.length===1)c.lineTo(s[0][0]*px+0.01,s[0][1]*px);
-    c.stroke();
-  }
-}
-function drawPad(){
-  const px=cv.width;cx.clearRect(0,0,px,px);
-  cx.save();cx.strokeStyle='#D8EEF8';cx.lineWidth=px*0.006;cx.setLineDash([px*0.02,px*0.02]);
-  cx.beginPath();cx.moveTo(px/2,px*0.05);cx.lineTo(px/2,px*0.95);cx.moveTo(px*0.05,px/2);cx.lineTo(px*0.95,px/2);cx.stroke();cx.restore();
-  glyph(cx,px,disp(S.sel),'#C9D6E2',px*0.012);
-  ink(cx,px,colorOf[S.sel]);
-}
-function fitPad(){
-  const box=$('padbox');const s=Math.floor(Math.min(box.clientWidth,box.clientHeight,620));
-  if(s<=20)return;const d=Math.min(window.devicePixelRatio||1,3);
-  cv.style.width=cv.style.height=s+'px';cv.width=cv.height=Math.round(s*d);drawPad();
-}
-function showKaku(){
-  const c=S.sel,w=wordOf(c);
-  cv.style.setProperty('--rc',colorOf[c]);
-  $('kemoji').textContent=w?w[1]:'';
-  $('kword').innerHTML=wordHTML(c)||disp(c);$('kword').style.setProperty('--rc',colorOf[c]);
-  strokes=[];passed=false;$('padmaru').hidden=true;$('next').classList.remove('go');
-  fitPad();
-  if(document.fonts&&document.fonts.load)document.fonts.load('600 100px "Klee One"',disp(c)).then(()=>{if(S.view==='kaku')drawPad()}).catch(()=>{});
-}
-function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-cv.addEventListener('pointerdown',e=>{if(passed)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-  cur=[pos(e)];strokes.push(cur);drawPad()});
-cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();cur.push(pos(e));drawPad()});
-const endStroke=()=>{if(!cur)return;cur=null;judge()};
-cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
-function mask(fn){const N=96,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');fn(x,N);
-  const d=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>80?1:0;return m}
-function judge(){
-  const ch=disp(S.sel);
-  const thin=mask((x,N)=>glyph(x,N,ch,'#000',0));
-  const fat=mask((x,N)=>glyph(x,N,ch,'#000',N*0.17));
-  const dr=mask((x,N)=>ink(x,N,'#000'));
-  let g=0,hit=0,d=0,out=0;
-  for(let i=0;i<thin.length;i++){if(thin[i]){g++;if(dr[i])hit++}if(dr[i]){d++;if(!fat[i])out++}}
-  if(!g||!d)return;
-  if(hit/g>=0.8&&out/d<=0.38){
-    passed=true;stat(S.sel).kaku++;save();
-    replay($('padmaru'));$('next').classList.add('go');
-    say(['p_kaketa',kanaClip(S.sel)]);
-  }
-}
-$('clear').onclick=()=>{strokes=[];passed=false;$('padmaru').hidden=true;$('next').classList.remove('go');drawPad()};
-$('ksay').onclick=()=>say(clips(S.sel));
-function step(n){const i=SEQ.indexOf(S.sel);S.sel=SEQ[(i+n+SEQ.length)%SEQ.length];pickWord(S.sel);showStage();showKaku();say([kanaClip(S.sel)])}
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-addEventListener('resize',()=>{if(S.view==='kaku')fitPad()});
-
 // ───────── 切り替え ─────────
 function go(v){
   S.view=v;++token;player.pause();Q.serial++;
   if(rec){try{rec.abort()}catch(e){}}
-  for(const n of ['kiku','quiz','yomu','kaku'])$('v-'+n).hidden=n!==v;
+  for(const n of ['kiku','quiz','yomu'])$('v-'+n).hidden=n!==v;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));
   if(v==='kiku'){buildGrid();showStage()}
   if(v==='quiz'){buildChips();newRound()}
   if(v==='yomu'){buildChips();nextY();say(['p_yomeru'])}
-  if(v==='kaku'){showKaku();say(['p_nazoru',kanaClip(S.sel)])}
 }
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)});
 function setScript(s){
@@ -607,13 +502,10 @@ function start(d){
     if(d.script==='h'||d.script==='k')S.script=d.script;
     if(SEQ.includes(d.sel))S.sel=d.sel;
     if(Number.isInteger(d.row)&&d.row>=-1&&d.row<ROWS.length)S.row=d.row;
-    if(d.view==='kaku')S.view='kaku';
   }
   $('sw-h').setAttribute('aria-pressed',S.script==='h');$('sw-k').setAttribute('aria-pressed',S.script==='k');
   // 起動時は音を出さない（最初にさわるまで再生できないため）
-  const v=S.view;S.view='kiku';buildGrid();showStage();
-  if(v==='kaku'){S.view='kaku';for(const n of ['kiku','quiz','yomu','kaku'])$('v-'+n).hidden=n!=='kaku';
-    document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view==='kaku'));showKaku()}
+  S.view='kiku';buildGrid();showStage();
 }
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({script:S.script,view:S.view,sel:S.sel,row:S.row}));
