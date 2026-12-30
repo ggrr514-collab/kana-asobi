@@ -120,6 +120,7 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
 .ask.mic{background:var(--maru);box-shadow:0 7px 0 #A81E24;width:clamp(84px,22vw,120px)}
 .ask.mic:active{box-shadow:0 2px 0 #A81E24}
 .ask.mic.on{animation:pulse 1s ease-in-out infinite}
+.ask.mic.prep{opacity:.45}
 @keyframes pulse{50%{box-shadow:0 7px 0 #A81E24,0 0 0 16px rgba(232,52,58,.25)}}
 .yacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .pill.maru{background:var(--maru);box-shadow:0 4px 0 #A81E24}
@@ -171,7 +172,7 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
       </div>
       <div class="scroll">
         <div class="grid" id="grid"></div>
-        <p class="note"><b>おうちの方へ</b>　字をさわると声が出ます。いっしょに出ることばは、ポケモンレジェンズZ-Aに出てくるわざとポケモンの名前で、さわるたびに違う名前が出ます。絵はタイプです（合う名前がない字は字だけです）（音が出ないときは端末の消音を解除してください）。「どれかな」で3回正解した字に★がつきます。「よむ」は赤いマイクを押してから字を声に出すと◯×が出ます（聞き取りが使えない画面では「こたえ」を聞いて自分で◯をつけます。一文字の聞き取りは外れることがあるので、合っていたら「◯ よめた」を押してください）。★の記録はこの端末のブラウザにだけ残ります。声：VOICEVOX:ずんだもん</p>
+        <p class="note"><b>おうちの方へ</b>　字をさわると声が出ます。いっしょに出ることばは、ポケモンレジェンズZ-Aに出てくるわざとポケモンの名前で、さわるたびに違う名前が出ます。絵はタイプです（合う名前がない字は字だけです）（音が出ないときは端末の消音を解除してください）。「どれかな」で3回正解した字に★がつきます。「よむ」は赤いマイクを一度押すと、あとは押さずに続けて答えられます（もう一度押すと止まります）。マイクが赤く光っている間に字を声に出してください（聞き取りが使えない画面では「こたえ」を聞いて自分で◯をつけます。一文字の聞き取りは外れることがあるので、合っていたら「◯ よめた」を押してください）。★の記録はこの端末のブラウザにだけ残ります。声：VOICEVOX:ずんだもん</p>
       </div>
     </section>
 
@@ -198,7 +199,7 @@ nav button[aria-current="true"]{background:var(--sun);color:var(--ink);box-shado
           <svg class="hanamaru" id="ymaru" viewBox="0 0 100 100" hidden><path pathLength="1"/></svg>
           <div class="batsu" id="ybatsu" hidden>×</div>
         </div>
-        <div class="hint" id="yhint">この じ、よめるかな？</div>
+        <div class="hint" id="yhint">マイクを おしてね</div>
         <button class="ask mic" id="mic" aria-label="こえに だして よむ"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
         <div class="yacts">
           <button class="pill light" id="yans"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>こたえ</button>
@@ -361,7 +362,7 @@ function nextQ(){
   Q.choices=shuffle([Q.target,...shuffle(p.filter(c=>c!==Q.target)).slice(0,2)]);
   Q.first=true;Q.lock=false;Q.serial++;
   drawQ();
-  say(['p_dore',kanaClip(Q.target)]);
+  say(Q.n===0?['p_dore',kanaClip(Q.target)]:[kanaClip(Q.target)]);
 }
 function drawQ(){
   $('dots').innerHTML=Array.from({length:TOTAL},(_,i)=>`<i class="${Q.marks[i]===1?'on':Q.marks[i]===0?'miss':''}"></i>`).join('');
@@ -411,83 +412,138 @@ const HOMO={あ:'亜阿',い:'胃意位井伊',う:'鵜卯宇',え:'絵江柄',�
 const SAME={を:'お',ぢ:'じ',づ:'ず'};
 const VOWEL={};
 ROWS.concat(DROWS).forEach(r=>[...r[1]].forEach((c,i)=>{if(c!=='　')VOWEL[c]='あいうえお'[i]}));
+const ABC={い:'e',え:'a',お:'o',ゆ:'u',び:'b',し:'c',じ:'gj',け:'k',ぴ:'p',ぜ:'z',き:'q'};
+const norm=s=>s.toLowerCase().replace(/[\u30a1-\u30f6]/g,m=>String.fromCharCode(m.charCodeAt(0)-0x60)).replace(/[ーっ〜~。、．，！？!?\s「」・]/g,'').replace(/(.)[ぁぃぅぇぉ]+/g,'$1');
 function heardOK(c,text){
   const k=SAME[c]||c;
-  let t=text.replace(/[\u30a1-\u30f6]/g,m=>String.fromCharCode(m.charCodeAt(0)-0x60)).replace(/[ーっ〜~。、．，！？!?\s「」]/g,'');
+  let t=norm(text);
   if(!t)return false;
   if([...t].every(x=>x===t[0]))t=t[0];
-  if(t===k||(c==='を'&&t==='を'))return true;
-  if(t.length===1&&(HOMO[k]||'').includes(t))return true;
-  if(k==='ん'&&(t==='うん'||t==='んん'))return true;
-  return t.length===2&&t[0]===k&&t[1]===VOWEL[k];
+  if(t===c||t[0]===k&&t.length<=4)return true;          // 「か」「かあ」「かだよ」など
+  if(t.length===1&&((HOMO[k]||'')+(ABC[k]||'')).includes(t))return true;
+  if(k==='ん'&&/^(う|ふ|む)?ん+$/.test(t))return true;
+  return t.length>2&&t.endsWith('の'+k);                 // 「ありの あ」
+}
+// マイクは一度押したら入れっぱなし。声を鳴らす間だけ止め、終わったら自動でまた聞く
+let micOn=false,speaking=false,everHeard=false,unlocked=false,fails=0,judgeT=0;
+const yhint=t=>{$('yhint').textContent=t};
+function micLook(ready){
+  $('mic').hidden=!srOK;
+  $('mic').classList.toggle('on',micOn&&ready);
+  $('mic').classList.toggle('prep',micOn&&!ready);
+}
+function killRec(){
+  clearTimeout(judgeT);
+  const r=rec;if(!r||r.dead)return;
+  r.dead=true;try{r.abort()}catch(e){}
+  setTimeout(()=>{if(rec===r){rec=null;listen()}},900);   // 終わりの知らせが来ない端末への備え
+}
+function micOff(msg){micOn=false;killRec();micLook(false);if(msg)yhint(msg)}
+function listen(){
+  if(rec||!micOn||!srOK||speaking||Y.done||S.view!=='yomu')return;
+  const r=new SR(),my=Y.serial,t0=Date.now();let last='';
+  rec=r;r.lang='ja-JP';r.interimResults=true;r.maxAlternatives=10;r.continuous=true;
+  const ready=()=>{if(r.dead||r.ready)return;r.ready=everHeard=true;micLook(true);yhint('いってみて！')};
+  r.onstart=ready;r.onaudiostart=ready;
+  r.onresult=e=>{
+    if(r.dead||my!==Y.serial)return;
+    ready();fails=0;
+    let first='';
+    for(let i=0;i<e.results.length;i++)for(let j=0;j<e.results[i].length;j++){
+      const t=e.results[i][j].transcript;if(j===0)first+=t;
+      if(heardOK(Y.target,t)){yOK();return}
+    }
+    first=first.trim();
+    if(!first||first===last)return;
+    last=first;clearTimeout(judgeT);
+    judgeT=setTimeout(()=>{if(!r.dead&&my===Y.serial)yNG(last.slice(0,12))},700);   // 確定を待たずに判定
+  };
+  r.onerror=e=>{
+    if(r.dead)return;
+    if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){
+      if(everHeard)micOff('マイクを もういちど おしてね');
+      else{
+        srOK=false;micOn=false;micLook(false);yhint('');
+        $('yheard').textContent='この がめんでは こえの ききとりが つかえません。「こたえ」を きいて、あっていたら「◯ よめた」を おしてね。';
+        $('yok').hidden=false;
+      }
+    }
+  };
+  r.onend=()=>{
+    if(rec!==r)return;
+    rec=null;
+    if(!r.dead&&Date.now()-t0<600&&++fails>=4){fails=0;micOff('マイクを もういちど おしてね');return}
+    setTimeout(listen,60);
+  };
+  micLook(false);
+  try{r.start()}catch(e){rec=null;micOff('マイクを もういちど おしてね')}
 }
 function nextY(){
-  if(rec){try{rec.abort()}catch(e){}}
+  Y.serial=(Y.serial||0)+1;speaking=false;++token;player.pause();killRec();
   const p=pool();
   const cand=shuffle(p.filter(c=>c!==Y.last)).sort((a,b)=>Math.min(stat(a).yomu||0,MASTER)-Math.min(stat(b).yomu||0,MASTER));
   const top=cand.slice(0,Math.max(2,Math.ceil(cand.length/2)));
   Y.target=top[Math.floor(Math.random()*top.length)];Y.last=Y.target;Y.done=false;
   $('ycard').style.setProperty('--rc',colorOf[Y.target]);
   $('ybig').textContent=disp(Y.target);
-  $('ymaru').hidden=true;$('ybatsu').hidden=true;$('yok').hidden=true;
-  $('yhint').textContent='この じ、よめるかな？';$('yheard').textContent='';
-  $('mic').hidden=!srOK;$('mic').classList.remove('on');
+  $('ymaru').hidden=true;$('ybatsu').hidden=true;$('yok').hidden=srOK;
+  yhint(!srOK||micOn?'':'マイクを おしてね');$('yheard').textContent='';
+  micLook(false);listen();
 }
-function yOK(){
+// マイクを止めてから鳴らす（自分の声を聞き取らないように）
+async function ySay(names){
+  const my=Y.serial;speaking=true;killRec();micLook(false);
+  for(let i=0;i<8&&rec;i++)await wait(50);
+  if(my!==Y.serial)return false;
+  await Promise.race([say(names),wait(5000)]);
+  if(my!==Y.serial)return false;
+  speaking=false;return true;
+}
+async function yOK(){
   if(Y.done)return;Y.done=true;
   const c=Y.target;pickWord(c);const w=wordOf(c);
   stat(c).yomu=(stat(c).yomu||0)+1;save();
-  $('ybatsu').hidden=true;$('yok').hidden=true;replay($('ymaru'));
+  $('ybatsu').hidden=true;$('yok').hidden=true;$('yheard').textContent='';replay($('ymaru'));
   $('yhint').innerHTML=w?`<span class="e">${w[1]}</span><span class="word" style="--rc:${colorOf[c]}">${wordHTML(c)}</span>`:'せいかい！';
-  say(['p_seikai',...clips(c)]);
+  const t0=Date.now();
+  if(!await ySay([wordClip(c)||'p_seikai']))return;
+  const my=Y.serial;await wait(Math.max(250,1200-(Date.now()-t0)));
+  if(my===Y.serial&&S.view==='yomu')nextY();
 }
 function yNG(heard){
   if(Y.done)return;
-  $('ybatsu').hidden=false;setTimeout(()=>{$('ybatsu').hidden=true},1400);
-  $('yhint').textContent='もういちど いってみよう';
+  $('ybatsu').hidden=false;setTimeout(()=>{$('ybatsu').hidden=true},800);
   $('yheard').textContent=heard?'きこえた おと：「'+heard+'」':'';
   $('yok').hidden=false;
-  say(['p_mou']);
+  killRec();micLook(false);   // 聞き直しは自動で始まる
 }
 $('mic').onclick=()=>{
-  if(!srOK||Y.done||$('mic').classList.contains('on'))return;
-  ++token;player.pause();
-  let settled=false,last='';
-  try{
-    rec=new SR();rec.lang='ja-JP';rec.interimResults=true;rec.maxAlternatives=8;rec.continuous=false;
-    const my=Y.target;
-    rec.onresult=e=>{
-      if(settled||my!==Y.target)return;
-      let fin=false;
-      for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin=true;
-        for(let j=0;j<r.length;j++){const t=r[j].transcript;if(j===0)last=t;
-          if(heardOK(my,t)){settled=true;try{rec.stop()}catch(_){}yOK();return}}}
-      if(fin){settled=true;yNG(last.trim().slice(0,12))}
-    };
-    rec.onerror=e=>{
-      if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){
-        srOK=false;settled=true;$('mic').hidden=true;
-        $('yheard').textContent='この がめんでは こえの ききとりが つかえません。「こたえ」を きいて、あっていたら「◯ よめた」を おしてね。';
-      }
-    };
-    rec.onend=()=>{$('mic').classList.remove('on');
-      if(!settled&&my===Y.target&&S.view==='yomu'){$('yhint').textContent='きこえなかったよ。もういちど おしてね'}};
-    rec.start();$('mic').classList.add('on');$('yhint').textContent='きいているよ…';$('yheard').textContent='';
-  }catch(e){srOK=false;$('mic').hidden=true}
+  if(!srOK)return;
+  if(micOn){micOff('マイクを おしてね');return}
+  if(!unlocked&&!player.src){   // iPadで後から音を鳴らせるよう、押したときに無音を一度鳴らす
+    player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+    const p=player.play();if(p&&p.catch)p.catch(()=>{});
+  }
+  unlocked=true;micOn=true;fails=0;yhint('ちょっと まってね');listen();
 };
-$('yans').onclick=()=>{if(Y.target){say(clips(Y.target));if(!Y.done)$('yok').hidden=false}};
+$('yans').onclick=async()=>{
+  if(!Y.target||Y.done)return;
+  $('yok').hidden=false;
+  if(await ySay([kanaClip(Y.target)]))listen();
+};
 $('yok').onclick=yOK;
-$('ynext').onclick=()=>{nextY();say(['p_yomeru'])};
+$('ynext').onclick=nextY;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&micOn)micOff('マイクを おしてね')});
 
 // ───────── 切り替え ─────────
 function go(v){
   S.view=v;++token;player.pause();Q.serial++;
-  if(rec){try{rec.abort()}catch(e){}}
+  micOn=false;speaking=false;killRec();
   for(const n of ['kiku','quiz','yomu'])$('v-'+n).hidden=n!==v;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));
   if(v==='kiku'){buildGrid();showStage()}
   if(v==='quiz'){buildChips();newRound()}
-  if(v==='yomu'){buildChips();nextY();say(['p_yomeru'])}
+  if(v==='yomu'){buildChips();nextY()}
 }
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)});
 function setScript(s){
